@@ -4,13 +4,28 @@ High-performance asynchronous messaging library used in distributed or
 concurrent applications that provides a message queue without having to run a
 dedicated message broker by extending the standard socket interfaces.
 
-- common messaging patterns
-  + publish-subscribe:
-    - a subscriber can connect to multiple publishers.
-    - if a publisher has no conncted subscribers, messages are simply dropped.
-    - filtering happens on the publisher side or the subscriber side depending
-      on the transport.
-  + request-reply: the classic client/server RPC model
+* Rationale
+
+A simple raw TCP connection might be enough for a few bytes. However, reliable comunication
+takes beyond that. Building reusable messaging systems is really difficult and AMQP is complex.
+
+- blocking I/O or backgorund I/O (ZMQ: background)
+
+- client-server, peer-to-peer (a variety of patterns)
+
+- message format, serialization and interoperability (no imposed format)
+
+- message frame/segmentation
+
+- how to handle network errors (abstracted and automatic)
+
+- undeliverable messages
+
+- message persistence
+
+- lost messages
+
+- transport layer protoocol choice (ZMQ: versatible)
 
 * Concepts
 
@@ -21,13 +36,14 @@ dedicated message broker by extending the standard socket interfaces.
 - /socket/: ZMQ sockets present an abstraction of an asynchronous message queue, with the exact
   queueing semantics depending on the socket type in use.
   #+begin_quote
-       0MQ sockets being asynchronous means that the timings of the physical
+       0mq sockets being asynchronous means that the timings of the physical
        connection setup and tear down, reconnect and effective delivery are
        transparent to the user and organized by 0MQ itself. Further, messages
        may be queued in the event that a peer is unavailable to receive them.
   #+end_quote
   + not TCP/UDP sockets but message queues. But still, most communiation APIs have buffers/queues
-    behind them.
+    behind them. No longer a TCP connection, but a doorway to a communication engine that manages
+    connections automatically.
   + ZMQ sockets may be connected to multiple endpoints using
     =zmq_connect()=, while simultaneously accepting incoming connections from
     multiple endpoints bound to the socket using =zmq_bind()=, thus allowing
@@ -152,6 +168,8 @@ connected to multiple nodes data is round-robined among all connected
   messages from upstream pipeline nodes. Messages are fair-queued
   from among all connected upstream nodes. 
   + unidirectional, receive only
+
+- Usage: a task dispatch -> workers -> a sink (result gatherer)
 
 **** Scatter-Gather
 
