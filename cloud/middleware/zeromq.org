@@ -31,7 +31,8 @@ takes beyond that. Building reusable messaging systems is really difficult and A
 
 - /messages/: discrete unit of datas passed between applications 
   or components of the same application.
-  + opaque binary data from the POV of ZMQ.
+  + opaque binary data from the POV of ZMQ. Still ZMQ is not a neutral carrier: it has its own
+    message framing scheme.
 
 - /socket/: ZMQ sockets present an abstraction of an asynchronous message queue, with the exact
   queueing semantics depending on the socket type in use.
@@ -47,23 +48,26 @@ takes beyond that. Building reusable messaging systems is really difficult and A
   + ZMQ sockets may be connected to multiple endpoints using
     =zmq_connect()=, while simultaneously accepting incoming connections from
     multiple endpoints bound to the socket using =zmq_bind()=, thus allowing
-    many-to-many relationships.
+    many-to-many relationships. =zmq_bind()= may also binds to multiple endpoints.
   + /mute state/: a state where a socket can no loger process outgoing messages.
     - high-water mark reached, no connection is established or no available peers.
     - messages may be dropped or operations will block depending on the socket's type.
     
 - /context/: list of sockets, the async I/O thread and internal queries.
   + thread-safe. Individual ZMQ sockets are not thread safe
+  + One I/O is sufficient for all but the most extreme applications.
 
 - /transport/: underlying transport mechanisms
   + transport mechanisms are not orthogonal to socket types.
-  + TCP: first choice. The user can specify a source socket before the destination socket
+  + TCP: first choice, a disconnected TCP transport, the endpoint is not required to exist before
+    connection. The user can specify a source socket before the destination socket
     =tcp://source;destination=.
   + UDP: used with only =ZMQ_RADIO= and =ZMQ_DISH= socket types.
     The radio connects to the dishes and distributes the data.
   + In-processs: messaging via memory directly between threads. No I/O threads are involved and
     not allowed. =inproc://arbitrary_custom_endpoint_name=
-  + Inter-process: based on Unix domain sockets.
+  + Inter-process: based on Unix domain sockets. The socket name should be prefixed with =.ipc= to
+    avoid name conflict.
   + multicast: PGM, EPGM (experimental transport protocols over IP networks)
   + WebSocket (ZWS) maps ZeroMQ to websocket.
   + even VMCI (Virtual Machine Communication Interface)
