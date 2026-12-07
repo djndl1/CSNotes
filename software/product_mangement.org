@@ -1,0 +1,72 @@
+Even the most talented engineering team cannot save a product if nobody actually wants or needs what
+they are building—which is why great product management is essential to bridging the gap between
+technical capability and real customer value. A product manager leads the produc team to combine
+technology and design to solve real customer problems in a way that met the needs of the business.
+
+* Product Requirement for Companies of Different Stages
+
+- Startup: few resources, limited time and funding. Must come up with a strong product that meets
+  the needs of an initial market。
+
+- Growth-Stage: how to effectively grow and scale
+  #+begin_quote
+The technology infrastructure that was created to meet the needs of the initial product is often
+bursting at the seams, and you start to hear the term “technical debt” from every engineer you speak
+with.
+  #+end_quote
+
+- Enterprise: 
+  goal: consistent porduct innvation (keep creating new value for customers and the business over time)
+  problem: lack of vision, long time to take to make a decision.
+
+* Typical Waterfall Product Process and Why the Product Might Fail
+
+- *Ideas*: from executives, key stakeholders, or customers
+  + not the source of best product ideas and the lack of team empowerment
+  + "at least half of our ideas are just not going to work."
+
+- *bisiness cases* (optional): structured justification for a product. product values and the
+  resources required to develop the product.
+  + te return and the investment: simply impossible to know at this stage
+  #+begin_quote
+   In any case, one of the most critical lessons in product is knowing what we can't know, and we
+   just can't know at this stage how much money we'll make.
+   .. 
+   Without knowing the actual solution, this is extremely hard for engineering to predict.
+  #+end_quote
+
+- *roadmap*, quarterly, annual. Mostly just prioritized lists of features and projects
+  + ideas may not interest the customers, trouble to use, or difficult to build.
+  + for ideas to be realized, it takes several iterations to get the implementation before
+    delivering the necessasry business values.
+
+- *requirements*: user stories, a functional specification to communicate with the designers and
+  engineers what needs to be built.
+  + gathering requirements and documenting them for engineers is more like project management
+
+- *design*: user experience design (interactiion, visual, industrial) 
+
+- *build*: engineering. The work is broken up into a set of iterations.
+  + engineering gets brought in way too late. "engineers are typically the best single source of
+    innovation; yet, they are not even invited to the party in this process."
+
+- *testing*: QA
+
+- *deploy*
+  + customer validation happens way too late
+
+* Core Principles Behind Lean and Agile
+
+- Risks are tackled up front, rather than at the end
+  + value risks: whether customers will buy it
+  + usability risks: whether users can figure out how to use it
+  + feasibility risks: whether the engineers can build what we need with the time, skills, and technology we have
+  + business viability risk: whether this solution also works for the various aspects of the
+    business
+
+- Products are defined and designed collaboratively, rather than sequentially.
+  + Product, design, and engineering work side by side.
+    beyond the old model in which a product manager defines requirements, a designer designs a
+    solution that delivers on those requirements, and then engineering implements those requirements
+
+- Solve problems, not implement features.
