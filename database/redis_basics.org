@@ -1,1 +1,33 @@
 #+title: Redis_basics
+* Messaging
+
+Pub-Sub only, volatile messages.
+
+Exact channel subscription and pattern subscription are handled by two commands =SUBSCRIBE= and =PSUBSCRIBE=.
+Pattern subscription is dynamic in that a pattern is not converted to many exact channel matches on
+subscription. Any =PUBLISH= will send messages to both channel subscribers (N) and the matching
+pattern subscribers (M): they are separate.
+
+* Batched Commands
+
+** Pipelines
+
+Pipelined commands are sent the server without a command waiting for the last commands to return.
+They are not executed next to each other however: there might be commands executed in between.
+The commands are sent as a single block and the response as well.
+
+Pipelining is neither atomic nor isolated. For a sharded environment, pipelining has some
+limitation: a client has to be cluster-aware and sends commands over multiple connections to
+different nodes.
+
+** Transactions
+
+- *not atomic*: failed commands do not fail the transaction.
+
+- *isolated*: executed as a single block on =EXEC=, started by =MULTI=, rolled back by =DISCARD=
+
+- =WATCH= for optimistic lock (conditional execution on keys).
+  + called before a transaction. Any change of the watched keys will abort the transaction.
+  + Commonly used in a Read-modify-write situation but the transaction does not have to write to the
+    watched keys to make a conditional execution. =WATCH= is for conditional execution, not
+    conditional writes.
