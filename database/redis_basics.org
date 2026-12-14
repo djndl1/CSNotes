@@ -1,4 +1,59 @@
 #+title: Redis_basics
+* Why not Relational
+
+- The CAP Theorem: any distributed data store can provide at most two of the following three guarantees 
+  + /Consistency/: Every read receives the most recent write or an error.
+  + /Availability/: Every request received by a non-failing node in the system must result in a response, 
+  without the guarantee that it contains the most recent version of the data[
+  + /Partition tolerance/: The system continues to operate despite an arbitrary number of messages being dropped 
+    (or delayed) by the network between nodes.
+    - No distributed system is safe from network failures, thus network partitioning generally has to be tolerated.
+
+Partition tolerance violates consistency if availability is required. For both to coexist, the
+system has to be taken down to avoid providing inconsistent response.
+
+The relational model has a fixed schema and requires data normalization, resulting in
+over-engineering when the data is semi-structured or even schema-less, where consistency can be
+relaxed.
+
+An RDMBS mainly addresses consistency and availability, which negatively affects the nonfunctional requirements:
+fault management, performance, scalability, manageability, maintainability and agility.
+This model also affects data analytics that needs to generate reports and does not care so much about consistency,
+causing performance issues for real-time analytics.
+
+* NoSQL
+
+From ACID to BASE
+
+- *ACID*: the consistency and availability of the CAP theorem
+  + Atomicity: In a transaction, all operations will complete or none will be completed (rollback)
+  + Consistency: The database will be in a consistent state during the start and end of a transaction and cannot leave the state in between
+  + Isolation: There will be no interference among the concurrent transactions
+  + Durability: Once a transaction commits, it will remain so even after the server restarts or fails
+
+- *BASE*: the availability and partition tolerance of the CAP theorem
+  + /Basically available/: This guarantees a response to a request even if the data is in the stale state.
+  + /Soft state/: the stored state does not have to stay fixed or be explicitly locked/written to be valid:
+    it can change over time on its own, even without new client writes, as background updates arrive or expire.
+    + soft compared to ACID, firm, authoritative and explicitly controlled by locks/transactions.
+      Not very well defined concept and not actually used as a principle.
+    + often implies replication lag, background convergence, ephemeral/derived data; often conflated with eventual
+      consistency.
+  + /Eventually consistent/: Due to the distributed nature of the nodes, the system will eventually become consistent.
+
+Vertical scalability had reached its limit and so the data layer had to be distributed and
+partition tolerant.
+
+** Categories
+
+- Graph
+
+- Document
+
+- Column
+
+- Key-Value
+
 * Messaging
 
 Pub-Sub only, volatile messages.
@@ -12,7 +67,7 @@ pattern subscribers (M): they are separate.
 
 ** Pipelines
 
-Pipelined commands are sent the server without a command waiting for the last commands to return.
+Pipelined commands are sent to the server without a command waiting for the last commands to return.
 They are not executed next to each other however: there might be commands executed in between.
 The commands are sent as a single block and the response as well.
 
@@ -22,12 +77,12 @@ different nodes.
 
 ** Transactions
 
-- *not atomic*: failed commands do not fail the transaction.
+- *not atomic*: failed commands do not cause the transaction to fail.
 
 - *isolated*: executed as a single block on =EXEC=, started by =MULTI=, rolled back by =DISCARD=
 
 - =WATCH= for optimistic lock (conditional execution on keys).
-  + called before a transaction. Any change of the watched keys will abort the transaction.
+  + called before a transaction. Any change to the watched keys will abort the transaction.
   + Commonly used in a Read-modify-write situation but the transaction does not have to write to the
     watched keys to make a conditional execution. =WATCH= is for conditional execution, not
     conditional writes.
