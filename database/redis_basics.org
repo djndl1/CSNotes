@@ -44,15 +44,25 @@ From ACID to BASE
 Vertical scalability had reached its limit and so the data layer had to be distributed and
 partition tolerant.
 
+To choose a NoSQL database, understand and define the business requirements and the data model.
+
 ** Categories
 
-- Graph
+- Graph-oriented: graph structures (nodes, edges and properties) are stored, like mindmaps.
+  + OPC UA data model.
 
-- Document
+- Document-oriented: the data is arranged in the form of a book (*hierarchical*): chapters, sections, topics
+  and so on and so forthh.
+  + schema-less
+  + also in XML, JSON and other formats and thus contains scalar values, maps, lists and tuples.
+  + e.g. MongoDB, CouchDB
 
-- Column
+- Column-oriented: store data in columns
+  + e.g. HBase, Cassandra
 
-- Key-Value
+- Key-Value-oriented: a big hash table
+  + e.g. Redis compatibles (official Redis, Valkey, Garnet, Dragonfly, NCache, Pika/PikiwiDB, Apache
+    Kvrocks, out of which only Garnet and NCache support MS Windows), DynamoDB, voldermort, memcached
 
 * Messaging
 
