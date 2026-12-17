@@ -64,6 +64,29 @@ To choose a NoSQL database, understand and define the business requirements and 
   + e.g. Redis compatibles (official Redis, Valkey, Garnet, Dragonfly, NCache, Pika/PikiwiDB, Apache
     Kvrocks, out of which only Garnet and NCache support MS Windows), DynamoDB, voldermort, memcached
 
+* Data Types
+
+- *string*: bytes.
+  + basic commands like =(M)SET(NX)=, =(M)GET=, =GETSET=, =APPEND=, =STRLEN=, =SETRANGE=, =GETRANGE=
+    operate on strings.
+
+- *bitset* or *bitmap*
+
+- *hash*: the user don't have to set/get the entire hashmap in a string.
+  + =HGET(ALL)=, =HSET=, =HMGET=, =HMSET=, =HVALS=, =HSETNX=, =HKEYS=, =HDEL=, =HEXISTS=, =HINCRBY=,
+    =HINCRBYFLOAT=, =HLEN=
+
+- *list*: linked list 
+  + =L/RPUSH(X)=, =LINSERT=, =LSET=, =LRANGE=, =LTRIM=, =L/RPOP=, =LREM=, =LINDEX=, =LLEN=,
+    =BL/RPOP= (blocking), =(B)RPOPLPUSH=
+
+- *set*: unordered collection
+  + =SADD=, =SPOP=, =SREM=, =SCARD=, =SDIFF=, =SDIFFSTORE=, =SINTER= (intersection), =SINTERSTORE=,
+    =SISMEMBER=, =SMOVE=, =SRANDMEMBER=, =SUNION=, =SUNIONSTORE=
+
+- *sorted set=: maybe a priority queue (?)
+  + operations prefixed with =Z=
+
 * Messaging
 
 Pub-Sub only, volatile messages.
